@@ -11,8 +11,8 @@ docker run -d --name unvanquished -p 27960:27960/udp -v /path/to/unv:/data \
   ghcr.io/danpowell88/unvanquished-server:latest
 ```
 
-Runs as a non-root user and works with `--read-only --tmpfs /tmp --cap-drop=ALL
---security-opt=no-new-privileges` (`/data` writable).
+Runs as a non-root user and works with `--read-only --tmpfs /tmp:exec --cap-drop=ALL
+--security-opt=no-new-privileges` (`/data` writable). `/tmp` must allow exec: the NaCl game-logic loader fails (VM exit code 250) on a `noexec` tmpfs.
 
 | Variable | Default | Meaning |
 |---|---|---|
