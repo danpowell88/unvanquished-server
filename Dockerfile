@@ -8,6 +8,7 @@ RUN curl -fsSL -o /unv.zip "https://github.com/Unvanquished/Unvanquished/release
     mkdir /src && unzip -q /unv.zip -d /src && rm /unv.zip && find /src -maxdepth 3 | sort | head -60 && \
     D=$(dirname "$(find /src -name linux-amd64.zip | head -n1)") && echo "tree: $D" && \
     mkdir -p /out && unzip -q "$D/linux-amd64.zip" -d /out && cp -r "$D/pkg" /out/pkg && \
+    rm -f /out/daemon /out/daemon-tty && \
     ls -la /out && du -sh /out/*
 
 FROM debian:trixie-slim
